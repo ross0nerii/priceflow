@@ -7,7 +7,7 @@ async function initialize(){
  if(initialized)return initialized;
  initialized=(async()=>{
    postMessage({type:"status",text:"Loading Python runtime (first use may take a minute)…"});
-   importScripts(INDEX+"pyodide.js");
+   const {loadPyodide}=await import(INDEX+"pyodide.mjs");
    runtime=await loadPyodide({indexURL:INDEX});
    postMessage({type:"status",text:"Loading PDF and Excel parsers…"});
    await runtime.loadPackage("micropip");
