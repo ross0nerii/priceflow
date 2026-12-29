@@ -1,5 +1,9 @@
 # PriceFlow — supplier quote automation
 
+**[Open the interactive public demo](https://ross0nerii.github.io/priceflow/)** · [Automated CI](https://github.com/ross0nerii/priceflow/actions)
+
+The public showcase replays the actual generated synthetic report with clickable source audit, quote filtering and downloadable sample files. For new input documents and optional AI, run the local API below.
+
 A local-first procurement automation portfolio project. It takes messy supplier price lists and produces an auditable comparison with an exception queue and an Excel report. It is an AI-assisted **prototype with synthetic test data**, not a commissioned client deployment or a purchasing recommendation.
 
 ## What it does
