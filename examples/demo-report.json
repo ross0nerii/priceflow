@@ -1,0 +1,229 @@
+{
+  "summary": {
+    "files": 3,
+    "valid_offers": 12,
+    "comparable_products": 4,
+    "multi_supplier_products": 3,
+    "review_items": 1,
+    "rejected_rows": 1
+  },
+  "products": [
+    {
+      "sku": "BR10",
+      "name": "Brass washer",
+      "currency": "USD",
+      "unit": "ea",
+      "moq": 100,
+      "best_supplier": "Summit",
+      "best_price": "0.08",
+      "quote_count": 3,
+      "price_spread": "0.05",
+      "spread_pct": "38.46",
+      "offers": [
+        {
+          "sku": "BR10",
+          "key": "BR10",
+          "name": "Brass washer",
+          "supplier": "Summit",
+          "price": "0.08",
+          "currency": "USD",
+          "unit": "ea",
+          "moq": 100,
+          "source": "summit.pdf",
+          "row": 4
+        },
+        {
+          "sku": "BR-10",
+          "key": "BR10",
+          "name": "Brass washer",
+          "supplier": "Atlas",
+          "price": "0.1",
+          "currency": "USD",
+          "unit": "ea",
+          "moq": 100,
+          "source": "atlas.xlsx:Price list",
+          "row": 4
+        },
+        {
+          "sku": "BR-10",
+          "key": "BR10",
+          "name": "Brass washer",
+          "supplier": "Northstar",
+          "price": "0.13",
+          "currency": "USD",
+          "unit": "ea",
+          "moq": 100,
+          "source": "northstar.csv",
+          "row": 4
+        }
+      ]
+    },
+    {
+      "sku": "HX-100",
+      "name": "Hex bolt M8",
+      "currency": "USD",
+      "unit": "ea",
+      "moq": 100,
+      "best_supplier": "Atlas",
+      "best_price": "0.15",
+      "quote_count": 3,
+      "price_spread": "0.03",
+      "spread_pct": "16.67",
+      "offers": [
+        {
+          "sku": "HX-100",
+          "key": "HX100",
+          "name": "Hex bolt M8",
+          "supplier": "Atlas",
+          "price": "0.15",
+          "currency": "USD",
+          "unit": "ea",
+          "moq": 100,
+          "source": "atlas.xlsx:Price list",
+          "row": 2
+        },
+        {
+          "sku": "HX100",
+          "key": "HX100",
+          "name": "Hex bolt M8",
+          "supplier": "Summit",
+          "price": "0.17",
+          "currency": "USD",
+          "unit": "ea",
+          "moq": 100,
+          "source": "summit.pdf",
+          "row": 2
+        },
+        {
+          "sku": "HX-100",
+          "key": "HX100",
+          "name": "Hex bolt M8",
+          "supplier": "Northstar",
+          "price": "0.18",
+          "currency": "USD",
+          "unit": "ea",
+          "moq": 100,
+          "source": "northstar.csv",
+          "row": 2
+        }
+      ]
+    },
+    {
+      "sku": "HX200",
+      "name": "Hex bolt M10",
+      "currency": "USD",
+      "unit": "ea",
+      "moq": 100,
+      "best_supplier": "Summit",
+      "best_price": "0.22",
+      "quote_count": 3,
+      "price_spread": "0.09",
+      "spread_pct": "29.03",
+      "offers": [
+        {
+          "sku": "HX200",
+          "key": "HX200",
+          "name": "Hex bolt M10",
+          "supplier": "Summit",
+          "price": "0.22",
+          "currency": "USD",
+          "unit": "ea",
+          "moq": 100,
+          "source": "summit.pdf",
+          "row": 3
+        },
+        {
+          "sku": "HX-200",
+          "key": "HX200",
+          "name": "Hex bolt M10",
+          "supplier": "Northstar",
+          "price": "0.27",
+          "currency": "USD",
+          "unit": "ea",
+          "moq": 100,
+          "source": "northstar.csv",
+          "row": 3
+        },
+        {
+          "sku": "HX-200",
+          "key": "HX200",
+          "name": "Hex bolt M10",
+          "supplier": "Atlas",
+          "price": "0.31",
+          "currency": "USD",
+          "unit": "ea",
+          "moq": 100,
+          "source": "atlas.xlsx:Price list",
+          "row": 3
+        }
+      ]
+    },
+    {
+      "sku": "NEW-1",
+      "name": "Safety goggles",
+      "currency": "USD",
+      "unit": "ea",
+      "moq": 1,
+      "best_supplier": "Summit",
+      "best_price": "2.45",
+      "quote_count": 1,
+      "price_spread": "0.00",
+      "spread_pct": "0.00",
+      "offers": [
+        {
+          "sku": "NEW-1",
+          "key": "NEW1",
+          "name": "Safety goggles",
+          "supplier": "Summit",
+          "price": "2.45",
+          "currency": "USD",
+          "unit": "ea",
+          "moq": 1,
+          "source": "summit.pdf",
+          "row": 5
+        }
+      ]
+    }
+  ],
+  "review": [
+    {
+      "sku": "WB05",
+      "currency": "USD",
+      "unit": "ea",
+      "reason": "minimum order quantities differ",
+      "offers": [
+        {
+          "sku": "WB-05",
+          "key": "WB05",
+          "name": "Wall bracket",
+          "supplier": "Northstar",
+          "price": "3.90",
+          "currency": "USD",
+          "unit": "ea",
+          "moq": 10,
+          "source": "northstar.csv",
+          "row": 5
+        },
+        {
+          "sku": "WB-05",
+          "key": "WB05",
+          "name": "Wall bracket",
+          "supplier": "Atlas",
+          "price": "3.5",
+          "currency": "USD",
+          "unit": "ea",
+          "moq": 20,
+          "source": "atlas.xlsx:Price list",
+          "row": 5
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "source": "summit.pdf",
+      "row": 6,
+      "reason": "invalid or ambiguous price"
+    }
+  ]
+}

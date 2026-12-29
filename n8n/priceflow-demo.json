@@ -1,0 +1,99 @@
+{
+  "name": "PriceFlow - Compare uploaded price lists",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "8533e6bc-21d5-4383-b1b9-be9aad2708ca",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const csv = 'SKU,Product,Price,Currency,MOQ,Unit\\nA-1,Widget,10,USD,1,ea\\n'; const other = csv.replace(',10,', ',8,'); return [{json:{documents:[{filename:'north.csv',supplier:'North',content_base64:Buffer.from(csv).toString('base64')},{filename:'south.csv',supplier:'South',content_base64:Buffer.from(other).toString('base64')}]}}];"
+      },
+      "id": "18853608-9dfb-4dc5-b3ba-57ccfc125051",
+      "name": "Create fictional quotes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        250,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://priceflow:8000/api/compare",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "fd72e6e2-45ee-4114-92fc-a70c3bdc39d6",
+      "name": "Compare via PriceFlow API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{summary:$json.summary, best_offers:$json.products, review_queue:$json.review, rejected_rows:$json.issues}}];"
+      },
+      "id": "0264d0eb-2c3b-4d47-9a3d-9d5919e3d5fa",
+      "name": "Prepare report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        750,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Create fictional quotes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create fictional quotes": {
+      "main": [
+        [
+          {
+            "node": "Compare via PriceFlow API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare via PriceFlow API": {
+      "main": [
+        [
+          {
+            "node": "Prepare report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

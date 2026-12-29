@@ -1,0 +1,14 @@
+services:
+  priceflow:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      PRICEFLOW_AI_API_KEY: ${PRICEFLOW_AI_API_KEY:-}
+      PRICEFLOW_AI_MODEL: ${PRICEFLOW_AI_MODEL:-}
+      PRICEFLOW_AI_BASE_URL: ${PRICEFLOW_AI_BASE_URL:-https://api.openai.com/v1}
+  n8n:
+    image: n8nio/n8n:latest
+    ports: ["127.0.0.1:5678:5678"]
+    volumes: ["n8n_data:/home/node/.n8n"]
+volumes:
+  n8n_data:
