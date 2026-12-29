@@ -28,7 +28,9 @@ def money(v):
     if "," in s and "." in s:
         if s.rfind(",")>s.rfind("."): s=s.replace(".","").replace(",",".")
         else: s=s.replace(",","")
-    elif "," in s: s=s.replace(",",".")
+    elif "," in s:
+        if re.fullmatch(r"[1-9][0-9]{0,2},[0-9]{3}",s): raise ValueError("ambiguous thousands or decimal separator")
+        s=s.replace(",",".")
     if not re.fullmatch(r"[0-9]+(?:\.[0-9]{1,6})?",s): raise ValueError("invalid or ambiguous price")
     try: q=Decimal(s)
     except InvalidOperation: raise ValueError("invalid price")
@@ -49,7 +51,7 @@ def parse_rows(rows, source, supplier, default_currency):
             i=col.get(k); return clean(row[i]) if i is not None and i<len(row) and clean(row[i]) else default
         try:
             code=get("sku"); name=get("name")
-            if not code or not name: raise ValueError("missing SKU or name")
+            if not code or not name or not sku_key(code): raise ValueError("missing SKU or name")
             if len(code)>100 or len(name)>300: raise ValueError("SKU or name too long")
             cur=get("currency",default_currency).upper()
             if cur not in CURRENCY: raise ValueError("unsupported or missing currency")

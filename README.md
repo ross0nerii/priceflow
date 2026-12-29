@@ -1,8 +1,8 @@
 # PriceFlow — supplier quote automation
 
-**[Open the interactive public demo](https://ross0nerii.github.io/priceflow/)** · [Automated CI](https://github.com/ross0nerii/priceflow/actions)
+**[Open the live browser application](https://ross0nerii.github.io/priceflow/)** · [Automated CI](https://github.com/ross0nerii/priceflow/actions)
 
-The public showcase replays the actual generated synthetic report with clickable source audit, quote filtering and downloadable sample files. For new input documents and optional AI, run the local API below.
+New supplier files can be analyzed directly on the public website without uploading them to a server. A dedicated Web Worker runs the same Python core using Pyodide, with pinned PDF/XLSX packages downloaded at first use. Click Process live sample to recompute the included documents, or choose your own files and export the independently generated workbook. No credentials or external AI service are needed for comparison. Internet is required to load the first-use runtime; the local FastAPI application is also provided.
 
 A local-first procurement automation portfolio project. It takes messy supplier price lists and produces an auditable comparison with an exception queue and an Excel report. It is an AI-assisted **prototype with synthetic test data**, not a commissioned client deployment or a purchasing recommendation.
 
@@ -15,6 +15,10 @@ A local-first procurement automation portfolio project. It takes messy supplier 
 - Export comparison, source offers and review exceptions to XLSX.
 - Expose an HTTP API and a manual-trigger n8n example workflow.
 - Optionally draft an executive summary using an OpenAI-compatible API. **Only six aggregate integer counts** are sent, never raw price lists, supplier names or customer information. The deterministic calculation runs independently of AI.
+
+## Run in browser
+
+Open the live website and click Process live sample. For your own files, choose CSV, XLSX or text-based PDF tables, select a default currency, and click Analyze selected files. Use the review queue to resolve exceptions, select a product row to inspect the audit, and export the current report. File limit: 12 files, 5 MiB each, 20 MiB combined. The browser engine loads from Pyodide CDN/PyPI, not a document-processing service; files stay in browser memory. External AI is available only in the separately configured local API.
 
 ## Run locally
 

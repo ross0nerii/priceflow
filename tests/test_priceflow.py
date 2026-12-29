@@ -36,6 +36,12 @@ class PriceFlowTest(unittest.TestCase):
     def test_invalid_rows(self):
         r=analyze([("a.csv",CSV.replace(b"10",b"-10"),"A","USD")]);self.assertEqual(r["summary"]["rejected_rows"],1)
     def test_local_number(self): self.assertEqual(str(money("1 234,56")),"1234.56")
+    def test_ambiguous_price(self):
+        with self.assertRaises(ValueError):money("1,000")
+    def test_empty_normalized_sku(self):
+        r=analyze([("a.csv",CSV.replace(b"A-1",b"---"),"A","USD")]);self.assertEqual(r["summary"]["rejected_rows"],1)
+    def test_browser_core_parity(self):
+        root=Path(__file__).resolve().parents[1];self.assertEqual((root/"docs/assets/core.py").read_bytes(),(root/"app/core.py").read_bytes())
     def test_formula_injection(self):
         r=analyze([("a.csv",CSV.replace(b"Widget",b"=2+2"),"A","USD")]);w=load_workbook(io.BytesIO(workbook(r)));self.assertEqual(w["Comparison"]["B2"].value,"'=2+2")
     def test_bad_file(self):
