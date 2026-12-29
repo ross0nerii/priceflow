@@ -12,7 +12,7 @@ async function initialize(){
    postMessage({type:"status",text:"Loading PDF and Excel parsers…"});
    await runtime.loadPackage("micropip");
    await runtime.runPythonAsync("import micropip\nawait micropip.install(['openpyxl==3.1.5','pypdf==6.21.4'])");
-   const src=await fetch("assets/core.py");
+   const src=await fetch("assets/core.py?v=2.1");
    if(!src.ok)throw Error("Cannot load processing engine");
    await runtime.runPythonAsync(await src.text());
    await runtime.runPythonAsync("import base64\nimport json");

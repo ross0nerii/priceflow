@@ -39,7 +39,7 @@ function download(b64){
 }
 function getWorker(){
  if(worker)return worker;
- worker=new Worker('worker.js',{type:'module'});
+ worker=new Worker('worker.js?v=2.1',{type:'module'});
  worker.onmessage=({data})=>{
   if(data.type==='status'){el('message').textContent=data.text;return;}
   if(data.type==='report'){setBusy(false);display(data.report);}
